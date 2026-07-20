@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+*.pyc
+venv/
+.pytest_cache/
