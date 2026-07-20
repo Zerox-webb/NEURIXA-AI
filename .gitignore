@@ -1,16 +1,24 @@
-.DS_Store
-*.log
-node_modules/
-.next/
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Backend
+backend/venv/
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+
+# Environment files
 .env
-.env.local
-.env.*.local
-dist/
-build/
-coverage/
-*.tsbuildinfo
-next-env.d.ts
-__pycache__/
-*.pyc
-venv/
-.pytest_cache/
+**/.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
