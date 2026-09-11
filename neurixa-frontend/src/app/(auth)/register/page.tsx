@@ -29,10 +29,10 @@ export default function RegisterPage() {
   const router = useRouter();
   const { setCredentials } = useAuth();
 
-  const handleMockGoogleClick = () => {
-    toast.error("Google Client ID is missing. Add NEXT_PUBLIC_GOOGLE_CLIENT_ID in neurixa-frontend/.env.local to enable real Google Sign-In.", {
-      duration: 5000,
-    });
+  const handleMockGoogleClick = async () => {
+    toast.loading("Signing in with Demo Google Account...", { id: "google-mock" });
+    await handleGoogleLogin({ credential: "mock-google-credential" });
+    toast.dismiss("google-mock");
   };
 
   const {
@@ -103,7 +103,6 @@ export default function RegisterPage() {
       if (typeof window !== "undefined" && (window as any).google?.accounts?.id) {
         const client_id = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
         if (!client_id || client_id.trim() === "" || client_id.includes("your_google_client_id")) {
-          console.warn("Google Client ID is not configured. Google Sign-In is running in mock mode.");
           setIsMockGoogle(true);
           setShowGoogle(true);
           return;

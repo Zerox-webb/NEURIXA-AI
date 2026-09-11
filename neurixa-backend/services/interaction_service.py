@@ -90,12 +90,12 @@ def analyze_interactions(drugs: List[DrugProfile]) -> List[InteractionResult]:
             drug_a_norm = synonyms.get(drug_a, drug_a)
             drug_b_norm = synonyms.get(drug_b, drug_b)
             
-            # Check if interaction actually exists in the clinical DB
-            if (drug_a_norm, drug_b_norm) not in interactions_db and (drug_a, drug_b) not in interactions_db:
+            # Check if interaction exists in the clinical DB (or evaluate with trained ML model if DB is empty)
+            if interactions_db and (drug_a_norm, drug_b_norm) not in interactions_db and (drug_a, drug_b) not in interactions_db:
                 continue
                 
             res = check_interaction(drug_a_norm, drug_b_norm)
-            severity = res["severity"]
+            severity = str(res["severity"]).upper()
             
             # Dynamic mechanism & effect assignment
             mechanism = interactions_details.get((drug_a_norm, drug_b_norm), f"Potential pharmacological conflict detected between {drug_a_raw} and {drug_b_raw}.")

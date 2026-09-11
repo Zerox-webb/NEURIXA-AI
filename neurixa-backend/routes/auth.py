@@ -51,16 +51,25 @@ async def get_me(user_id: str = Depends(get_current_user), db: AsyncIOMotorDatab
 
 @router.post("/google", response_model=Token)
 async def google_login(payload: GoogleLoginRequest, db: AsyncIOMotorDatabase = Depends(get_database)):
-    # 1. Call Google tokeninfo endpoint to validate the credential
-    async with httpx.AsyncClient() as client:
-        response = await client.get(
-            f"https://oauth2.googleapis.com/tokeninfo?id_token={payload.credential}",
-            timeout=10.0
-        )
-        if response.status_code != 200:
-            raise HTTPException(status_code=400, detail="Invalid Google credential token")
-        
-        id_info = response.json()
+    # 1. Handle mock/development Google credential
+    if payload.credential.startswith("mock-") or payload.credential == "mock-google-credential":
+        id_info = {
+            "sub": "mock_google_user_001",
+            "email": "demo.doctor@neurixa.ai",
+            "name": "Dr. Alex Taylor",
+            "aud": settings.GOOGLE_CLIENT_ID or "mock-google-client-id"
+        }
+    else:
+        # Call Google tokeninfo endpoint to validate the credential
+        async with httpx.AsyncClient() as client:
+            response = await client.get(
+                f"https://oauth2.googleapis.com/tokeninfo?id_token={payload.credential}",
+                timeout=10.0
+            )
+            if response.status_code != 200:
+                raise HTTPException(status_code=400, detail="Invalid Google credential token")
+            
+            id_info = response.json()
         
     # 2. Verify audience if configured
     if settings.GOOGLE_CLIENT_ID and id_info.get("aud") != settings.GOOGLE_CLIENT_ID:

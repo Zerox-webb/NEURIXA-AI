@@ -18,6 +18,13 @@ class Settings(BaseSettings):
     
     GOOGLE_CLIENT_ID: str = ""
     
+    # Optional LLM API keys for cloud generation
+    GROQ_API_KEY: str = ""
+    GEMINI_API_KEY: str = ""
+    OPENAI_API_KEY: str = ""
+    OPENROUTER_API_KEY: str = ""
+    ONLINE_LLM_PROVIDER: str = "auto"
+    
     ENVIRONMENT: str = "development"
 
     @property
@@ -26,5 +33,6 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+        extra = "ignore"
 
 settings = Settings()
